@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Excel Groq AI</title>
+
+  <!-- Official Microsoft Office JS library -->
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+
+  <style>
+    :root {
+      --accent: #6d28d9;
+      --accent-dark: #5b21b6;
+      --bg: #f5f3ff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #fff;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 4px 0 0;
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      resize: vertical;
+      padding: 12px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.15);
+    }
+
+    button#generate {
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      background: var(--accent);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.05s ease;
+    }
+
+    button#generate:hover { background: var(--accent-dark); }
+    button#generate:active { transform: translateY(1px); }
+    button#generate:disabled {
+      background: #c4b5fd;
+      cursor: not-allowed;
+    }
+
+    .explanation {
+      margin-top: 18px;
+      padding: 14px;
+      background: var(--bg);
+      border: 1px solid #ddd6fe;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text);
+      display: none;
+    }
+
+    .explanation.visible { display: block; }
+
+    .explanation h2 {
+      margin: 0 0 6px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--accent-dark);
+    }
+
+    .status {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      min-height: 16px;
+    }
+
+    .status.error { color: #dc2626; }
+
+    footer {
+      margin-top: auto;
+      padding-top: 16px;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Excel Groq AI</h1>
+      <p>Describe a sheet and let AI build it for you.</p>
+    </header>
+
+    <main>
+      <label for="prompt">Your prompt</label>
+      <textarea
+        id="prompt"
+        placeholder="e.g. Build a monthly budget tracker with categories, amounts, and a total."
+      ></textarea>
+
+      <button id="generate" type="button">Generate Sheet ✨</button>
+
+      <div class="status" id="status"></div>
+
+      <div class="explanation" id="explanation">
+        <h2>Explanation</h2>
+        <div id="explanation-text"></div>
+      </div>
+    </main>
+
+    <footer>Powered by Groq · Llama 3.3 70B</footer>
+  </div>
+
+  <script src="taskpane.js"></script>
+</body>
+</html>

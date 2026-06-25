@@ -1,0 +1,29 @@
+{
+  "name": "excel-groq-ai",
+  "version": "1.0.0",
+  "description": "Excel AI Add-in that proxies prompts to Groq and writes results onto the worksheet grid.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "excel",
+    "office-addin",
+    "groq",
+    "ai",
+    "llama"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "groq-sdk": "^0.9.1",
+    "office-addin-dev-certs": "^2.0.9"
+  }
+}

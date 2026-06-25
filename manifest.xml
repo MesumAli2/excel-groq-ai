@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OfficeApp
+  xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+  xsi:type="TaskPaneApp">
+
+  <Id>eb71cf98-1eb9-421c-b49e-cdf1fa6fb91b</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Excel Groq AI</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="Excel Groq AI" />
+  <Description DefaultValue="Generate spreadsheets with AI powered by M intelligence." />
+  <IconUrl DefaultValue="https://localhost:3000/public/icon-32.png" />
+  <HighResolutionIconUrl DefaultValue="https://localhost:3000/public/icon-80.png" />
+  <SupportUrl DefaultValue="https://localhost:3000/public/taskpane.html" />
+
+  <!-- Allow loading from localhost during development. -->
+  <AppDomains>
+    <AppDomain>https://localhost:3000</AppDomain>
+  </AppDomains>
+
+  <Hosts>
+    <Host Name="Workbook" />
+  </Hosts>
+
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://localhost:3000/public/taskpane.html" />
+  </DefaultSettings>
+
+  <!-- Read and write access to the active workbook. -->
+  <Permissions>ReadWriteDocument</Permissions>
+
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Workbook">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="GetStarted.Title" />
+            <Description resid="GetStarted.Description" />
+            <LearnMoreUrl resid="GetStarted.LearnMoreUrl" />
+          </GetStarted>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="GroqAiGroup">
+                <Label resid="GroqAiGroup.Label" />
+                <Icon>
+                  <bt:Image size="16" resid="Icon.16x16" />
+                  <bt:Image size="32" resid="Icon.32x32" />
+                  <bt:Image size="80" resid="Icon.80x80" />
+                </Icon>
+                <Control xsi:type="Button" id="OpenTaskpaneButton">
+                  <Label resid="OpenTaskpaneButton.Label" />
+                  <Supertip>
+                    <Title resid="OpenTaskpaneButton.Label" />
+                    <Description resid="OpenTaskpaneButton.Tooltip" />
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16x16" />
+                    <bt:Image size="32" resid="Icon.32x32" />
+                    <bt:Image size="80" resid="Icon.80x80" />
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>GroqAiTaskpane</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url" />
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.16x16" DefaultValue="https://localhost:3000/public/icon-32.png" />
+        <bt:Image id="Icon.32x32" DefaultValue="https://localhost:3000/public/icon-32.png" />
+        <bt:Image id="Icon.80x80" DefaultValue="https://localhost:3000/public/icon-80.png" />
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="https://localhost:3000/public/taskpane.html" />
+        <bt:Url id="Taskpane.Url" DefaultValue="https://localhost:3000/public/taskpane.html" />
+      </bt:Urls>
+      <bt:ShortStrings>
+
+        <bt:String id="GetStarted.Title" DefaultValue="Mesum AI for Excel is ready to assist!" />
+        <bt:String id="GroqAiGroup.Label" DefaultValue="Mesum AI" />
+        <bt:String id="OpenTaskpaneButton.Label" DefaultValue="Generate Sheet" />
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="GetStarted.Description" DefaultValue="Open the task pane to generate spreadsheets with AI." />
+        <bt:String id="OpenTaskpaneButton.Tooltip" DefaultValue="Open the Groq AI task pane to generate a sheet from a prompt." />
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>
+
