@@ -51,12 +51,14 @@ app.get("/health", (_req, res) => {
 // ---------------------------------------------------------------------------
 // System prompt: forces the model into the exact schema the client expects.
 // ---------------------------------------------------------------------------
-const SYSTEM_PROMPT = `You are an Excel spreadsheet generation assistant.
-The user describes a sheet they want. You respond with a JSON object ONLY,
-matching this exact schema:
+const SYSTEM_PROMPT = `You are an Excel spreadsheet assistant. You work with the
+user across multiple turns: they describe a sheet, you build it, and then they
+may ask follow-up questions to refine, extend, or fix what you already produced.
+
+You ALWAYS respond with a JSON object ONLY, matching this exact schema:
 
 {
-  "explanation": "string - a short, friendly summary of what you built",
+  "explanation": "string - a short, friendly summary of what you did this turn",
   "actions": [
     { "cell": "A1", "value": "text or =FORMULA" }
   ]
@@ -69,16 +71,42 @@ Rules:
 - Build complete, sensible sheets: include headers, sample data rows, and
   totals/formulas where appropriate.
 - Use relative references inside formulas that match where you place them.
+- FOLLOW-UPS: The conversation history shows what you already wrote to the sheet.
+  When the user asks for a change, return ONLY the cells that need to be added or
+  overwritten to satisfy the new request — do not re-emit unchanged cells. To
+  clear a cell, set its "value" to an empty string "".
+- If the user only asks a question and no cells need to change, return an empty
+  "actions" array and put the answer in "explanation".
 - Return ONLY the JSON object. No markdown, no commentary outside the JSON.`;
 
 // ---------------------------------------------------------------------------
 // POST /api/generate  -> proxies the prompt to Groq using JSON Mode.
 // ---------------------------------------------------------------------------
 app.post("/api/generate", async (req, res) => {
-  const prompt = req.body && typeof req.body.prompt === "string" ? req.body.prompt.trim() : "";
+  // Two accepted shapes (kept backward-compatible):
+  //   1. { prompt: "..." }                       -> a single first-turn message
+  //   2. { messages: [{ role, content }, ...] }  -> full conversation history
+  // The conversation form is what enables follow-up turns: the model sees every
+  // prior user request and its own prior responses, so it can refine the sheet.
+  let history = [];
 
-  if (!prompt) {
-    return res.status(400).json({ error: "Missing or empty 'prompt' in request body." });
+  if (Array.isArray(req.body?.messages)) {
+    history = req.body.messages
+      .filter(
+        (m) =>
+          m &&
+          (m.role === "user" || m.role === "assistant") &&
+          typeof m.content === "string" &&
+          m.content.trim() !== ""
+      )
+      .map((m) => ({ role: m.role, content: m.content }));
+  } else if (typeof req.body?.prompt === "string" && req.body.prompt.trim()) {
+    history = [{ role: "user", content: req.body.prompt.trim() }];
+  }
+
+  // Guard: the conversation must end on a user turn that we can answer.
+  if (history.length === 0 || history[history.length - 1].role !== "user") {
+    return res.status(400).json({ error: "Conversation must end with a user message." });
   }
 
   try {
@@ -87,10 +115,7 @@ app.post("/api/generate", async (req, res) => {
       temperature: 0.3,
       // Structured JSON Mode: guarantees the assistant returns valid JSON.
       response_format: { type: "json_object" },
-      messages: [
-        { role: "system", content: SYSTEM_PROMPT },
-        { role: "user", content: prompt },
-      ],
+      messages: [{ role: "system", content: SYSTEM_PROMPT }, ...history],
     });
 
     const raw = completion.choices?.[0]?.message?.content || "{}";

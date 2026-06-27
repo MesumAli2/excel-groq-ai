@@ -8,10 +8,10 @@
 
   <Id>eb71cf98-1eb9-421c-b49e-cdf1fa6fb91b</Id>
   <Version>1.0.0.0</Version>
-  <ProviderName>Excel Groq AI</ProviderName>
+  <ProviderName>Mesum</ProviderName>
   <DefaultLocale>en-US</DefaultLocale>
-  <DisplayName DefaultValue="Excel Groq AI" />
-  <Description DefaultValue="Generate spreadsheets with AI powered by M intelligence." />
+  <DisplayName DefaultValue="Mesum's AI Assistant" />
+  <Description DefaultValue="Generate spreadsheets with AI, built by Mesum." />
   <IconUrl DefaultValue="https://localhost:3000/public/icon-32.png" />
   <HighResolutionIconUrl DefaultValue="https://localhost:3000/public/icon-80.png" />
   <SupportUrl DefaultValue="https://localhost:3000/public/taskpane.html" />
@@ -85,13 +85,13 @@
       </bt:Urls>
       <bt:ShortStrings>
 
-        <bt:String id="GetStarted.Title" DefaultValue="Mesum AI for Excel is ready to assist!" />
-        <bt:String id="GroqAiGroup.Label" DefaultValue="Mesum AI" />
+        <bt:String id="GetStarted.Title" DefaultValue="Mesum's AI Assistant is ready to help!" />
+        <bt:String id="GroqAiGroup.Label" DefaultValue="Mesum's AI" />
         <bt:String id="OpenTaskpaneButton.Label" DefaultValue="Generate Sheet" />
       </bt:ShortStrings>
       <bt:LongStrings>
         <bt:String id="GetStarted.Description" DefaultValue="Open the task pane to generate spreadsheets with AI." />
-        <bt:String id="OpenTaskpaneButton.Tooltip" DefaultValue="Open the Groq AI task pane to generate a sheet from a prompt." />
+        <bt:String id="OpenTaskpaneButton.Tooltip" DefaultValue="Open Mesum's AI task pane to generate a sheet from a prompt." />
       </bt:LongStrings>
     </Resources>
   </VersionOverrides>
